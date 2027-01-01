@@ -14,7 +14,7 @@ test("submits names and shows success and error responses", async ({ page }) => 
   await page.goto("/");
   await page.getByLabel("Name").fill("Student");
   await page.getByRole("button", { name: "Check connection" }).click();
-  await expect(page.getByRole("status")).toHaveText("Deliberately incorrect response");
+  await expect(page.getByRole("status")).toHaveText("Hello, Student! The native connection is working.");
   await page.getByLabel("Name").fill("");
   await page.getByRole("button", { name: "Check connection" }).click();
   await expect(page.getByRole("status")).toHaveText("Enter a name to check the connection.");
