@@ -67,7 +67,8 @@ fn rust_checks() -> Result<(), String> {
 
 fn frontend_checks() -> Result<(), String> {
     npm(&["run", "typecheck"])?;
-    npm(&["run", "test"])
+    npm(&["run", "test"])?;
+    npm(&["run", "test:licenses"])
 }
 
 fn desktop_check() -> Result<(), String> {

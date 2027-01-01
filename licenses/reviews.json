@@ -1,0 +1,352 @@
+{
+  "dependencies": [
+    {
+      "key": "cargo:embed_plist@1.2.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/nvzqz/embed-plist-rs",
+      "outcome": "approved",
+      "notes": "Inspected the locked crate source LICENSE-MIT and LICENSE-APACHE files; both complete texts are retained in the notice.",
+      "notice": "licenses/embed-plist-1.2.2.txt",
+      "noticeSha256": "c113513051343607a54c16c0544d03279f55a5e8eab8c07605ac47a7d9207bfb"
+    },
+    {
+      "key": "cargo:unicode-segmentation@1.14.0",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/unicode-rs/unicode-segmentation",
+      "outcome": "approved",
+      "notes": "Inspected the locked crate source LICENSE-MIT and LICENSE-APACHE files; both complete texts are retained in the notice.",
+      "notice": "licenses/unicode-segmentation-1.14.0.txt",
+      "noticeSha256": "cccd5389eff6f1285fd6e668d07a36b149878ea045733f3ae7ae5626352d7fc6"
+    },
+    {
+      "key": "cargo:windows@0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both license files in this locked package; the bundled texts match every reviewed windows-rs package in the Windows runtime graph.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-collections@0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-core@0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-future@0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-implement@0.60.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-interface@0.59.3",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-link@0.101.0",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-numerics@0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-result@0.4.1",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-strings@0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-sys@0.101.0",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-threading@0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "cargo:windows-version@0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/microsoft/windows-rs",
+      "outcome": "approved",
+      "notes": "Inspected both package license files; their SHA-256 hashes match the corresponding files in every reviewed windows-rs package in this batch.",
+      "notice": "licenses/windows-rs-0.62.2.txt",
+      "noticeSha256": "7c607516ba3b38fa9c567a245638443d6e0e5c5bed617494aae8c0df5e9ad315"
+    },
+    {
+      "key": "npm:react@19.3.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+      "outcome": "approved",
+      "notes": "MIT license; retain upstream copyright and permission notice.",
+      "notice": "licenses/react-meta-mit.txt",
+      "noticeSha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "key": "npm:react-dom@19.3.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+      "outcome": "approved",
+      "notes": "MIT license; retain upstream copyright and permission notice.",
+      "notice": "licenses/react-meta-mit.txt",
+      "noticeSha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "key": "npm:scheduler@0.28.0",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+      "outcome": "approved",
+      "notes": "MIT license; retain upstream copyright and permission notice.",
+      "notice": "licenses/react-meta-mit.txt",
+      "noticeSha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "key": "npm:@tauri-apps/api@2.13.0",
+      "license": "Apache-2.0 OR MIT",
+      "source": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz",
+      "outcome": "approved",
+      "notes": "MIT option selected; retain upstream copyright and permission notice.",
+      "notice": "licenses/tauri-api-mit.txt",
+      "noticeSha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    },
+    {
+      "key": "npm:@playwright/test@1.66.1",
+      "license": "Apache-2.0",
+      "source": "https://registry.npmjs.org/@playwright/test/-/test-1.66.1.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE and NOTICE; Apache-2.0 text and the Puppeteer attribution are retained.",
+      "notice": "licenses/npm-playwright-1.66.1.txt",
+      "noticeSha256": "fcd8c50643f5541b3892cdc864ee6efd8a80063a819fd1322fb669edab805344"
+    },
+    {
+      "key": "npm:playwright@1.66.1",
+      "license": "Apache-2.0",
+      "source": "https://registry.npmjs.org/playwright/-/playwright-1.66.1.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE and NOTICE; its texts match the reviewed Playwright family packages.",
+      "notice": "licenses/npm-playwright-1.66.1.txt",
+      "noticeSha256": "fcd8c50643f5541b3892cdc864ee6efd8a80063a819fd1322fb669edab805344"
+    },
+    {
+      "key": "npm:playwright-core@1.66.1",
+      "license": "Apache-2.0",
+      "source": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE and NOTICE; its texts match the reviewed Playwright family packages.",
+      "notice": "licenses/npm-playwright-1.66.1.txt",
+      "noticeSha256": "fcd8c50643f5541b3892cdc864ee6efd8a80063a819fd1322fb669edab805344"
+    },
+    {
+      "key": "npm:@tauri-apps/cli@2.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "source": "https://registry.npmjs.org/@tauri-apps/cli/-/cli-2.13.1.tgz",
+      "outcome": "approved",
+      "notes": "Inspected both locked package license files; MIT and Apache-2.0 texts are retained.",
+      "notice": "licenses/npm-tauri-cli-2.13.1.txt",
+      "noticeSha256": "d985dd980f5ebacc937673955d4930198d272fe8f4bb1d099fe44bd7371749ae"
+    },
+    {
+      "key": "npm:@types/react@19.3.4",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE; its complete MIT text matches @types/react-dom 19.3.0.",
+      "notice": "licenses/npm-react-types-mit.txt",
+      "noticeSha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "key": "npm:@types/react-dom@19.3.0",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE; its complete MIT text matches @types/react 19.3.4.",
+      "notice": "licenses/npm-react-types-mit.txt",
+      "noticeSha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "key": "npm:@vitejs/plugin-react@6.4.0",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-6.4.0.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE; complete MIT text is retained.",
+      "notice": "licenses/npm-vite-plugin-react-6.4.0.txt",
+      "noticeSha256": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5"
+    },
+    {
+      "key": "npm:jsdom@29.1.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/jsdom/-/jsdom-29.1.1.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE.txt; complete MIT text is retained.",
+      "notice": "licenses/npm-jsdom-29.1.1.txt",
+      "noticeSha256": "242d37e7cab25cbafc36cc973ee88f9345fddf066afe4f72b7ac3d9ad4e24cce"
+    },
+    {
+      "key": "npm:typescript@7.1.2",
+      "license": "Apache-2.0",
+      "source": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE and NOTICE.txt; both are retained, including the third-party source availability notice.",
+      "notice": "licenses/npm-typescript-7.1.2.txt",
+      "noticeSha256": "1f9de9875d20b7c16ad3f75534bc1e3dcf45a601ee6a03eff45e5ec30f7a44be"
+    },
+    {
+      "key": "npm:vite@8.4.6",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/vite/-/vite-8.4.6.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE.md; the complete MIT license material is retained.",
+      "notice": "licenses/npm-vite-8.4.6.txt",
+      "noticeSha256": "32176de26c02f99a2f1b3e0a7f4c2bdc48b267ca54d08c3c4f95ab8a1376d56d"
+    },
+    {
+      "key": "npm:vitest@5.1.2",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/vitest/-/vitest-5.1.2.tgz",
+      "outcome": "approved",
+      "notes": "Inspected the locked package LICENSE.md; the complete MIT license material is retained.",
+      "notice": "licenses/npm-vitest-5.1.2.txt",
+      "noticeSha256": "7f3ddf93a2280ef07bddd352939f5a09d345e1ffe619c518c010021344f22312"
+    }
+  ],
+  "assets": [
+    {
+      "name": "Lucide icons in design reference screenshots",
+      "source": "https://github.com/lucide-icons/lucide/tree/0.545.0/packages/lucide-react",
+      "revision": "0.545.0",
+      "upstreamPath": "packages/lucide-react",
+      "license": "ISC AND MIT",
+      "copyright": "Lucide Contributors; portions derived from Feather by Cole Bemis",
+      "changes": "Screenshots render the icons; no icon source copied",
+      "outcome": "approved",
+      "notice": "licenses/lucide-0.545.0.txt",
+      "files": [
+        {
+          "path": "docs/design/reference/commands.png",
+          "sha256": "a465a42f35b1daf73ae66ad46540912eaf1947d0e6eb09c31d7139bda1a226de"
+        },
+        {
+          "path": "docs/design/reference/quiz.png",
+          "sha256": "c62a864ed31b517a53884e821f54198797e84a27b3a47c94d42f719c958d4f10"
+        },
+        {
+          "path": "docs/design/reference/search.png",
+          "sha256": "de7b4ab73561db1e81cb744d6c6aff991bc1ea20b6fa4830e6b77f57a70f6eeb"
+        },
+        {
+          "path": "docs/design/reference/split-view.png",
+          "sha256": "9f86c1f564425d462ce397a6ae48f2a2d79ae6e2d77cd3f1d531f54872245dff"
+        },
+        {
+          "path": "docs/design/reference/workspace-dark-narrow.png",
+          "sha256": "4825ba19307838459e02090c298a365b085dd3e56fefa0e9305d8f836e7d9f9c"
+        },
+        {
+          "path": "docs/design/reference/workspace-light.png",
+          "sha256": "96dfd58bb58e3de18848ae0afa8e8eb3961c13bca3b5bbed0e46987e373f1f7b"
+        }
+      ],
+      "noticeSha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+    },
+    {
+      "name": "Application icons",
+      "source": "https://github.com/albinwarvelin/lens/commit/8e099a725e7539f92aae1021500408df62221a49",
+      "revision": "8e099a725e7539f92aae1021500408df62221a49",
+      "upstreamPath": "src-tauri/icons",
+      "license": "MIT",
+      "copyright": "2026 Albin Warvelin",
+      "changes": "Original Lens artwork drawn with Pillow during bootstrap; icon.png copied from the original 256px image in commit 77a3f3bd433c4c97aebf462a2e85a6953e959b57.",
+      "outcome": "approved",
+      "files": [
+        {
+          "path": "src-tauri/icons/128x128.png",
+          "sha256": "3207997301d1e9e51e378d809a2868b7746bc298b9a80e753b56c34b4d1ec924"
+        },
+        {
+          "path": "src-tauri/icons/128x128@2x.png",
+          "sha256": "03d1b057400d63c67cb0aeb9effa442c6e519b16a70af1793097ec99aa212e5a"
+        },
+        {
+          "path": "src-tauri/icons/32x32.png",
+          "sha256": "5d348fac98a4fdd1ba3349caeedf8fa8674914a01333b0e6c0da955037afa4cb"
+        },
+        {
+          "path": "src-tauri/icons/icon.ico",
+          "sha256": "468adc978dabdd1998ff45b52fb065bc4ce8fe89c81f3805dda8bcb2d3c81807"
+        },
+        {
+          "path": "src-tauri/icons/icon.png",
+          "sha256": "03d1b057400d63c67cb0aeb9effa442c6e519b16a70af1793097ec99aa212e5a"
+        }
+      ],
+      "notice": "LICENSE",
+      "noticeSha256": "f68ca5f07851cb0faf5f1f9eaf05655dbe3405cbea59ded8b683a45e7a8fc4f8"
+    }
+  ],
+  "lockfiles": {
+    "Cargo.lock": "65eda04884ab12f71768c3b911008f86e3e331903641388085642ed221f0df4b",
+    "package-lock.json": "4748a1cdbe0a5f679adde21ed62f0c04519cb3b5fd5fc51c63c0cfdd86b33b86"
+  }
+}

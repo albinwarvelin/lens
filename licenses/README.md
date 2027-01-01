@@ -17,9 +17,43 @@ Store required upstream texts under this directory and package applicable notice
 
 Run `node scripts/license-inventory.mjs` from the repository root after installing the locked Cargo sources. It emits JSON for every resolved Cargo package across targets and every package-lock entry, and exits nonzero when metadata cannot be obtained or a license expression is absent. `node --test scripts/license-inventory.node-check.mjs` checks the inventory logic. Cargo may need network access to obtain registry metadata and sources.
 
-The usage labels are conservative candidates: Cargo follows normal dependency edges without resolving target conditions or build features, while npm uses the lockfile's development flag. Neither establishes what is in an executable or bundle. A declared expression is not an approval, and this inventory neither collects notices nor blocks release for unreviewed components. Complete the distribution-specific review, notice collection and release gate before distributing a release.
+The usage labels are conservative candidates: Cargo follows normal dependency edges without resolving target conditions or build features, while npm uses the lockfile's development flag. Neither establishes what is in an executable or bundle. A declared expression is not an approval.
+
+## Release review and notices
+
+`npm run release` runs `npm run release:check` before building and puts the resulting `THIRD-PARTY-NOTICES.txt` beside the unbundled executable. The check fails closed for every locked dependency without an explicit matching review, for incomplete or modified tracked assets, or for missing notice files. It checks all targets and development dependencies conservatively; a passing check does not replace a distribution-specific review. The ordinary `tauri build` command remains a smoke build and is not a release workflow.
+
+Record reviews in `reviews.json`: a dependency entry needs its inventory `ecosystem:name@version` key, exact `license` and `source`, `outcome: approved`, review `notes`, and a repository-relative `notice` file and `noticeSha256` containing and identifying the applicable attribution and license texts. Review the actual source and obligations before approving; do not generate approvals from SPDX identifiers. Asset entries record source, revision, upstream path, local files and SHA-256 hashes, copyright, license, modifications, outcome and notice. Any changed asset requires a new review. Review lockfile changes and update their SHA-256 hashes in the registry; this also catches changed checksums at unchanged versions. When adding third-party files, add them to the registry; the checker cannot discover an omitted asset automatically. Include applicable source-availability materials separately when required by the review.
+
+Most dependencies remain unreviewed, so release is blocked. Run `npm run test:licenses` for synthetic inventory, gate and notice tests. A passing test does not approve any real component.
+
+### Windows runtime batch
+
+Compared the locked Windows and macOS normal Cargo dependency graphs. The Windows-only runtime candidates `windows`, `windows-collections`, `windows-core`, `windows-future`, `windows-implement`, `windows-interface`, `windows-link`, `windows-numerics`, `windows-result`, `windows-strings`, `windows-sys`, `windows-threading` and `windows-version` each include `license-mit` and `license-apache-2.0` in their locked registry source. Both texts were inspected in every package; their SHA-256 hashes match across this `windows-rs` family. The combined texts are in `windows-rs-0.62.2.txt` and recorded for each locked package in `reviews.json`.
+
+`unicode-segmentation` 1.14.0 is also in the Windows runtime graph. Its locked registry source includes `LICENSE-MIT` and `LICENSE-APACHE`; both texts are collected in `unicode-segmentation-1.14.0.txt` and recorded in `reviews.json`.
+
+`webview2-com` 0.39.1, `webview2-com-macros` 0.8.1 and `webview2-com-sys` 0.39.1 declare MIT in Cargo metadata, but the locked registry source packages contain no license or notice file. They remain unapproved and block release until their package terms and notices are evidenced.
+
+### macOS runtime batch
+
+The macOS-only runtime graph also contains `block2` 0.6.2, `dispatch2` 0.3.1, `objc2` 0.6.5, `objc2-app-kit` 0.3.2, `objc2-core-foundation` 0.3.2, `objc2-core-graphics` 0.3.2, `objc2-core-video` 0.3.2, `objc2-encode` 4.1.0, `objc2-exception-helper` 0.1.1, `objc2-foundation` 0.3.2, `objc2-quartz-core` 0.3.2 and `objc2-web-kit` 0.3.2. Their locked manifests declare MIT or `Zlib OR Apache-2.0 OR MIT`, but their registry source packages have no license or notice files. These 12 packages remain unapproved because the actual package terms are missing. `embed_plist` 1.2.2 includes both `LICENSE-MIT` and `LICENSE-APACHE`; the inspected texts are collected in `embed-plist-1.2.2.txt` and recorded in `reviews.json`.
+
+### Development package batch
+
+Inspected the locked package license files for `@playwright/test`, `playwright`, `playwright-core`, `@tauri-apps/cli`, `@types/react`, `@types/react-dom`, `@vitejs/plugin-react`, `jsdom`, `typescript`, `vite` and `vitest`. Collected the exact license texts and applicable Playwright and TypeScript notices under `npm-*.txt` files and recorded each version, lock source, outcome and notice hash in `reviews.json`. The remaining development dependencies, including optional packages for other operating systems that are not installed in this checkout, still require individual source and notice review.
+
+### MPL-2.0 review
+
+The locked Cargo packages `cssparser` 0.38.0, `cssparser-macros` 0.7.1, `dtoa-short` 0.3.5, `option-ext` 0.2.0 and `selectors` 0.41.0 declare MPL-2.0. Cargo's Windows normal dependency graph places all five under Tauri's `dom_query` or `dirs` runtime paths; they are not merely build tools. Registry source license files were inspected and retained for `cssparser`, `cssparser-macros`, `dtoa-short` and `option-ext` under the `mpl-*.txt` names. The `selectors` registry package has no license or notice file and remains unresolved. The npm lock also has MPL-2.0 development packages `lightningcss` 1.33.0 and its platform packages; the package's actual `LICENSE` was collected as `mpl-lightningcss-1.33.0.txt`.
+
+MPL-2.0 section 3.2 requires an executable distributor to tell recipients how to obtain the covered source code and make that source available at no charge other than distribution costs. Section 3.1 applies MPL terms to distributed source code form, including covered modifications. The current release script generates notices but provides no MPL source archive or source retrieval instructions. These MPL dependencies therefore remain unapproved for release until source availability is implemented and verified; notices alone do not satisfy the executable-form requirement. No changes to these dependency sources were found in the repository.
 
 ## Manual entries
+
+### Lens application icons
+
+The bootstrap session drew these icons for Lens using Pillow primitives; no third-party icon was copied. The 32- and 128-pixel images were resized from that drawing, and the macOS `icon.png` is a copy of the 256-pixel image. The original drawing entered the repository in [8e099a7](https://github.com/albinwarvelin/lens/commit/8e099a725e7539f92aae1021500408df62221a49), and the macOS copy in [77a3f3b](https://github.com/albinwarvelin/lens/commit/77a3f3bd433c4c97aebf462a2e85a6953e959b57). The files are original Lens work covered by the root MIT license. Their hashes are tracked in `reviews.json`.
 
 ### Lucide icons in design reference screenshots
 

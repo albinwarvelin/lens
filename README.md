@@ -13,7 +13,7 @@ npm ci
 npm run tauri -- dev
 ```
 
-For a release executable, run `npm run tauri -- build --no-bundle -- --locked`. The output is `target/release/lens-desktop.exe` on Windows. The executable uses the installed WebView2 runtime. An offline Windows launch and both command outcomes have been checked manually. This early smoke test does not produce an installer or contain a study workspace. Enter a name and select **Check connection**; clear the field to exercise the native error response.
+For a smoke-test executable, run `npm run tauri -- build --no-bundle -- --locked`. The output is `target/release/lens-desktop.exe` on Windows. For a release, use `npm run release`, which checks third-party reviews and writes notices alongside the executable; the current incomplete review deliberately blocks that command. See the [attribution policy](licenses/README.md). The executable uses the installed WebView2 runtime. An offline Windows launch and both command outcomes have been checked manually. This early smoke test does not produce an installer or contain a study workspace. Enter a name and select **Check connection**; clear the field to exercise the native error response.
 
 ### Automated Windows desktop check
 
