@@ -30,5 +30,6 @@ Lens is a local-first study workspace for keyboard and mouse. A project is a nor
 ## Git and completion
 
 - Respect the active branch. For new issue work prefer `feat/21-visual-editor` or an equivalent short branch name. Do not commit, push, open PRs or change issue state unless requested.
+- The user merges pull requests. Once work is ready and the PR is open, do not wait for remote CI results unless explicitly asked; report any known failures.
 - Use Conventional Commits with a real issue reference, e.g. `feat(editor): preserve caret on paste (#21)`. Use `Refs #21` for partial work and `Closes #21` in a PR targeting the default branch only when its acceptance criteria are met.
 - Report results against the acceptance criteria, including incomplete work, checks run and unresolved risks, plus one cumulative proposed commit message covering the work since HEAD. Flag unrelated findings separately. Stop at the agreed outcome.
