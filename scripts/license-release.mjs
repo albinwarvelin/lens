@@ -61,8 +61,16 @@ function localPath(path) {
   return absolute;
 }
 
+export function parseTarget(args) {
+  if (args.length !== 2 || args[0] !== '--target' || !/^[A-Za-z0-9_]+-[A-Za-z0-9_]+-[A-Za-z0-9_.-]+$/.test(args[1])) {
+    throw new Error('Specify exactly one release target: --target <rust-triple>');
+  }
+  return args[1];
+}
+
 function main() {
-  const metadata = JSON.parse(execFileSync('cargo', ['metadata', '--locked', '--format-version', '1'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
+  const target = parseTarget(process.argv.slice(2));
+  const metadata = JSON.parse(execFileSync('cargo', ['metadata', '--locked', '--format-version', '1', '--filter-platform', target], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
   const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
   const records = JSON.parse(readFileSync('licenses/reviews.json', 'utf8'));
   for (const path of ['Cargo.lock', 'package-lock.json']) {
@@ -79,7 +87,7 @@ function main() {
   const destination = 'target/license-notices/THIRD-PARTY-NOTICES.txt';
   mkdirSync(dirname(destination), { recursive: true });
   writeFileSync(destination, `Third-party notices\n\n${result.notices}`, 'utf8');
-  console.log(`License review passed; notices written to ${destination}`);
+  console.log(`License review passed for ${target}; notices written to ${destination}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

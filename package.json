@@ -10,7 +10,6 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "release:check": "node scripts/license-release.mjs",
-    "release": "npm run release:check && npm run tauri -- build --no-bundle -- --locked && node -e \"require('fs').copyFileSync('target/license-notices/THIRD-PARTY-NOTICES.txt', 'target/release/THIRD-PARTY-NOTICES.txt')\"",
     "tauri": "tauri",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude tests/browser/**",

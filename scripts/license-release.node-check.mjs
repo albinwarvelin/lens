@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { checkRelease } from './license-release.mjs';
+import { checkRelease, parseTarget } from './license-release.mjs';
 
 const entry = { ecosystem: 'npm', name: 'example', version: '1.0.0', license: 'MIT', source: 'https://example.test/example.tgz' };
 const review = { key: 'npm:example@1.0.0', license: 'MIT', source: entry.source, outcome: 'approved', notes: 'Reviewed test material', notice: 'notice.txt', noticeSha256: 'expected' };
@@ -29,5 +29,12 @@ test('MPL approval cannot bypass missing source distribution', () => {
   const mpl = { ...entry, license: 'MPL-2.0' };
   const approved = { ...review, license: 'MPL-2.0' };
   assert.match(checkRelease([mpl], [approved], [], read, hash).problems.join('\n'), /MPL source distribution/);
+});
+
+test('release target must be explicit and unambiguous', () => {
+  assert.equal(parseTarget(['--target', 'x86_64-pc-windows-msvc']), 'x86_64-pc-windows-msvc');
+  assert.throws(() => parseTarget([]), /Specify exactly one release target/);
+  assert.throws(() => parseTarget(['--target', 'all']), /Specify exactly one release target/);
+  assert.throws(() => parseTarget(['--target', 'x86_64-pc-windows-msvc', '--target', 'aarch64-apple-darwin']), /Specify exactly one release target/);
 });
 
