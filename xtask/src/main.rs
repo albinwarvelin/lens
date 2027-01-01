@@ -1,6 +1,5 @@
 use std::{
     env, fs,
-    path::Path,
     process::{Command, ExitCode},
 };
 
@@ -17,9 +16,7 @@ fn main() -> ExitCode {
 
 fn cargo(args: &[&str]) -> Result<(), String> {
     let cargo = env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let status = Command::new(cargo)
-        .current_dir(root)
         .args(args)
         .status()
         .map_err(|e| format!("Could not launch cargo: {e}"))?;

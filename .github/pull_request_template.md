@@ -8,8 +8,8 @@
 
 ## Evidence
 
-<!-- Match checks to acceptance criteria. Give exact commands, results and any checks skipped. For UI include a synthetic example. For performance give comparable before/after numbers. -->
+<!-- Match checks to acceptance criteria. Give commands, results and skipped checks. For meaningful UI changes include screenshots with synthetic data; for performance give comparable before/after numbers. -->
 
 ## Risks
 
-<!-- Remove irrelevant sections. Mention data migration or recovery, new permissions, and any dependency or third-party notice changes. -->
+<!-- Note limitations and unverified behavior. When relevant, mention data migration or recovery, permissions, and dependency or third-party license and notice changes. -->
