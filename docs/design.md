@@ -124,8 +124,9 @@ These are responsibilities, not a mandate for a component framework.
 
 These A.2 screenshots use the prototype's synthetic study fixture, not user
 files. They are visual references, not proof of implementation behavior.
-The prototype remains outside production source under `prototype/`; it is not
-part of this documentation deliverable. Screenshot icon attribution is in
+The standalone prototype is kept outside production source; a local copy may be
+under the ignored `prototype/` directory and is not included in a fresh checkout.
+Screenshot icon attribution is in
 [licenses/README.md](../licenses/README.md).
 
 - [Light workspace and embedded plot](design/reference/workspace-light.png):
