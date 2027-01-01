@@ -12,3 +12,6 @@ Thumbs.db
 /src-tauri/gen/
 /.npm-cache/
 /.cargo-cache/
+
+/test-results/
+/playwright-report/
