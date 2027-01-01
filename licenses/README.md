@@ -33,7 +33,7 @@ Compared the locked Windows and macOS normal Cargo dependency graphs. The Window
 
 `unicode-segmentation` 1.14.0 is also in the Windows runtime graph. Its locked registry source includes `LICENSE-MIT` and `LICENSE-APACHE`; both texts are collected in `unicode-segmentation-1.14.0.txt` and recorded in `reviews.json`.
 
-`webview2-com` 0.39.1, `webview2-com-macros` 0.8.1 and `webview2-com-sys` 0.39.1 declare MIT in Cargo metadata, but the locked registry source packages contain no license or notice file. They remain unapproved and block release until their package terms and notices are evidenced.
+`webview2-com` 0.39.1 and `webview2-com-sys` 0.39.1 identify upstream revision [edc2caf886175ccaebe86078c9cfe1ae2a187328](https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE), and `webview2-com-macros` 0.8.1 identifies [dffa41a8a46d3f5565eefbff2de57d38d399f158](https://github.com/wravery/webview2-rs/blob/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE), in the respective registry packages' `.cargo_vcs_info.json` files. Both upstream revisions contain a root MIT license naming Bill Avery. The registry packages do not contain that license. These components remain unapproved pending review of the generated bindings and any additional upstream material and notices.
 
 ### macOS runtime batch
 

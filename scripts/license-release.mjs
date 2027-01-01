@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve, sep } from 'node:path';
+import { readFileSync, rmSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { inventory } from './license-inventory.mjs';
 
@@ -69,6 +69,8 @@ export function parseTarget(args) {
 }
 
 function main() {
+  // Never leave an old notice file looking like the output of this run.
+  rmSync('target/license-notices/THIRD-PARTY-NOTICES.txt', { force: true });
   const target = parseTarget(process.argv.slice(2));
   const metadata = JSON.parse(execFileSync('cargo', ['metadata', '--locked', '--format-version', '1', '--filter-platform', target], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
   const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
@@ -84,10 +86,7 @@ function main() {
     for (const problem of result.problems) console.error(problem);
     throw new Error(`Release blocked: ${result.problems.length} review or notice problem(s)`);
   }
-  const destination = 'target/license-notices/THIRD-PARTY-NOTICES.txt';
-  mkdirSync(dirname(destination), { recursive: true });
-  writeFileSync(destination, `Third-party notices\n\n${result.notices}`, 'utf8');
-  console.log(`License review passed for ${target}; notices written to ${destination}`);
+  throw new Error(`Release blocked for ${target}: target build verification and source distribution packaging are not implemented`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
