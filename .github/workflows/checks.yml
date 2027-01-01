@@ -1,4 +1,4 @@
-name: Rust checks
+name: Application checks
 
 on:
   pull_request:
@@ -10,19 +10,63 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Verify on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
+  windows-native:
+    name: Windows native application
+    runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install Rust checks
-        run: rustup show
-      - name: Run workspace checks
-        run: cargo xtask rust
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: cargo xtask rust
+      - name: Build and exercise real Windows application
+        run: cargo xtask desktop
+      - name: Summarize failure
+        if: failure()
+        shell: bash
+        run: echo 'Windows native check failed. See the failed step log for build or UI Automation details.' >> "$GITHUB_STEP_SUMMARY"
+
+  macos-build:
+    name: macOS application build
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: cargo xtask rust
+      - name: Compile macOS application
+        run: npm run tauri -- build --no-bundle -- --locked
+      - name: Summarize failure
+        if: failure()
+        run: echo 'macOS application build or Rust check failed. See the failed step log.' >> "$GITHUB_STEP_SUMMARY"
+
+  webkit-browser:
+    name: WebKit browser interaction (mocked bridge)
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - name: TypeScript and Vitest
+        run: cargo xtask frontend
+      - name: Install Playwright WebKit
+        run: npx playwright install webkit
+      - name: Exercise browser interaction
+        run: npm run test:browser
+      - name: Summarize failure
+        if: failure()
+        run: echo 'WebKit browser or mocked frontend check failed. See the failed step log; this job does not test the native bridge.' >> "$GITHUB_STEP_SUMMARY"
