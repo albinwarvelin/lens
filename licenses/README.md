@@ -17,6 +17,8 @@ Store required upstream texts under this directory and package applicable notice
 
 Run `node scripts/license-inventory.mjs` from the repository root after installing the locked Cargo sources. It emits JSON for every resolved Cargo package across targets and every package-lock entry, and exits nonzero when metadata cannot be obtained or a license expression is absent. `node --test scripts/license-inventory.node-check.mjs` checks the inventory logic. Cargo may need network access to obtain registry metadata and sources.
 
+`node scripts/license-evidence.mjs` groups identical top-level Cargo license and notice files by SHA-256 to help reuse collected texts across exact versions. This is a review aid, not an approval: inspect each package for other terms, bundled material and obligations, including files outside the top level. Packages with no matching top-level files do not appear in the report.
+
 The usage labels are conservative candidates: Cargo follows normal dependency edges without resolving target conditions or build features, while npm uses the lockfile's development flag. Neither establishes what is in an executable or bundle. A declared expression is not an approval.
 
 ## Release review and notices
