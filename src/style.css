@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-document); color: var(--text-primary); font-family: var(--font-ui); }
+.bar { height: var(--menu-bar-height); background: var(--surface-chrome); border-bottom: 1px solid var(--border-subtle); padding: 10px 16px; font-size: var(--font-size-ui); }
+.content { max-width: 760px; padding: 64px 32px; margin: auto; line-height: var(--line-height-document); }
+.eyebrow { color: var(--text-secondary); font-size: 11px; letter-spacing: .08em; }
+h1 { line-height: 1.2; }
+form { margin-top: 32px; }
+label { display: block; font-size: var(--font-size-ui); font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+input, button { font: inherit; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); padding: 7px 10px; }
+input { background: var(--surface-document); color: var(--text-primary); }
+button { cursor: pointer; background: var(--surface-chrome); color: var(--text-primary); }
+button:hover { background: var(--surface-hover); }
+button:disabled { cursor: wait; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.success { color: var(--feedback-success); }
+.error { color: var(--feedback-error); }

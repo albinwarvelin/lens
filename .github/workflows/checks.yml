@@ -23,6 +23,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust checks
-        run: rustup component add rustfmt clippy --toolchain stable
+        run: rustup show
       - name: Run workspace checks
-        run: cargo +stable xtask verify
+        run: cargo xtask verify
