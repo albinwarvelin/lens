@@ -1,0 +1,69 @@
+/* Reference tokens for #61. Import or migrate as a unit when the frontend exists.
+   Values labelled observed come from A.2; proposed values are starting points,
+   not owner-approved pixel specifications. Apply data-theme to the shell. */
+:root, [data-theme="light"] {
+  /* Observed A.2 palette, mapped to semantic roles. */
+  --surface-document: #fffefa;
+  --surface-chrome: #f5f4ef;
+  --surface-hover: #eaeae5;
+  --surface-selected: #dfe9ef;
+  --text-primary: #242622;
+  --text-secondary: #656861;
+  --border-subtle: #dbdcd5;
+  --accent: #33688a;
+  --feedback-success: #197568;
+  --feedback-warning: #855612; /* proposed: darker than A.2 gold for text */
+  --feedback-error: #a53d30; /* proposed: A.2 uses a lighter red */
+  --text-disabled: #777a73; /* proposed; disabled state not specified in A.2 */
+  --focus-ring: #33688a;
+  --separator-line: var(--border-subtle);
+}
+
+[data-theme="dark"] {
+  --surface-document: #20211f;
+  --surface-chrome: #252624;
+  --surface-hover: #383936;
+  --surface-selected: #324751;
+  --text-primary: #ecebe6;
+  --text-secondary: #b4b6af;
+  --border-subtle: #454540;
+  --accent: #87bce0;
+  --feedback-success: #74c6ae;
+  --feedback-warning: #e4ac65;
+  --feedback-error: #f09989; /* proposed */
+  --text-disabled: #92958d; /* proposed */
+  --focus-ring: #87bce0;
+  --separator-line: var(--border-subtle);
+}
+
+:root {
+  /* Observed A.2 values. Units use CSS pixels, not physical pixels. */
+  --font-ui: "Segoe UI", system-ui, sans-serif;
+  --font-document: "Segoe UI", system-ui, sans-serif;
+  --font-mono: Consolas, monospace;
+  --font-size-ui: 13px;
+  --font-size-document: 16px;
+  --line-height-document: 1.62;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --radius-control: 4px;
+  --radius-popup: 7px;
+  --rail-width: 46px;
+  --explorer-width-initial: 233px;
+  --assistant-width-initial: 300px;
+  --menu-bar-height: 38px;
+  --tab-bar-height: 36px;
+  --separator-width: 5px;
+  --document-max-width: 828px;
+
+  /* Proposed: A.2 does not define a motion system. */
+  --motion-quick: 100ms;
+  --motion-standard: 160ms;
+  --motion-ease: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-quick: 0ms; --motion-standard: 0ms; }
+}
