@@ -25,4 +25,4 @@ jobs:
       - name: Install Rust checks
         run: rustup show
       - name: Run workspace checks
-        run: cargo xtask verify
+        run: cargo xtask rust

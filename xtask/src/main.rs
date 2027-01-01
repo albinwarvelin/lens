@@ -26,23 +26,84 @@ fn cargo(args: &[&str]) -> Result<(), String> {
     Ok(())
 }
 
+fn command(program: &str, args: &[&str]) -> Result<(), String> {
+    println!("\n==> {program} {}", args.join(" "));
+    let status = Command::new(program)
+        .args(args)
+        .status()
+        .map_err(|e| format!("Could not launch {program} (missing prerequisite?): {e}"))?;
+    if !status.success() {
+        return Err(format!("{program} {} failed ({status})", args.join(" ")));
+    }
+    Ok(())
+}
+
+fn npm(args: &[&str]) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        let mut full = vec!["/d", "/c", "npm.cmd"];
+        full.extend_from_slice(args);
+        command("cmd", &full)
+    }
+    #[cfg(not(windows))]
+    {
+        command("npm", args)
+    }
+}
+
+fn rust_checks() -> Result<(), String> {
+    cargo(&["fmt", "--all", "--", "--check"])?;
+    cargo(&[
+        "clippy",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings",
+    ])?;
+    cargo(&["test", "--workspace", "--locked", "--all-targets"])
+}
+
+fn frontend_checks() -> Result<(), String> {
+    npm(&["run", "typecheck"])?;
+    npm(&["run", "test"])
+}
+
+fn desktop_check() -> Result<(), String> {
+    if !cfg!(target_os = "windows") {
+        return Err("Desktop interaction check requires an unlocked Windows desktop; no desktop check was run".into());
+    }
+    npm(&[
+        "run",
+        "tauri",
+        "--",
+        "build",
+        "--no-bundle",
+        "--",
+        "--locked",
+    ])?;
+    command(
+        "powershell",
+        &[
+            "-NoProfile",
+            "-File",
+            "scripts/desktop-smoke.ps1",
+            "-Executable",
+            "target/release/lens-desktop.exe",
+            "-Samples",
+            "1",
+        ],
+    )
+}
+
 fn run(args: &[String]) -> Result<(), String> {
     match args {
-        [cmd] if cmd == "verify" || cmd == "test" => {
-            if cmd == "verify" {
-                cargo(&["fmt", "--all", "--", "--check"])?;
-                cargo(&[
-                    "clippy",
-                    "--locked",
-                    "--workspace",
-                    "--all-targets",
-                    "--",
-                    "-D",
-                    "warnings",
-                ])?;
-            }
-            cargo(&["test", "--workspace", "--locked", "--all-targets"])
-        }
+        [cmd] if cmd == "test" => cargo(&["test", "--workspace", "--locked", "--all-targets"]),
+        [cmd] if cmd == "rust" => rust_checks(),
+        [cmd] if cmd == "frontend" => frontend_checks(),
+        [cmd] if cmd == "desktop" => desktop_check(),
+        [cmd] if cmd == "verify" => { rust_checks()?; frontend_checks()?; desktop_check() },
         [cmd, metric, path] if cmd == "latency" => {
             let budget = budget_ms(metric).ok_or_else(|| format!("Unknown metric: {metric}"))?;
             let input = fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
@@ -56,7 +117,7 @@ fn run(args: &[String]) -> Result<(), String> {
             }
             Ok(())
         }
-        _ => Err("Usage: cargo xtask test | verify | latency <metric> <samples.txt>".into()),
+        _ => Err("Usage: cargo xtask test | rust | frontend | desktop | verify | latency <metric> <samples.txt>".into()),
     }
 }
 
