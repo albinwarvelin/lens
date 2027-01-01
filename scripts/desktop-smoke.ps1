@@ -96,6 +96,13 @@ function Run-Launch([string]$label) {
     }
 }
 
+function Get-Sha256([string]$path) {
+    $hash = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [System.IO.File]::OpenRead($path)
+    try { return [BitConverter]::ToString($hash.ComputeHash($stream)).Replace('-', '') }
+    finally { $stream.Dispose(); $hash.Dispose() }
+}
+
 function Get-Percentile([double[]]$data, [int]$percentile) {
     $sorted = @($data | Sort-Object)
     return $sorted[[Math]::Ceiling($percentile * $sorted.Count / 100.0) - 1]
@@ -142,7 +149,7 @@ try {
         fixture = 'Fixed synthetic Lens greeting and empty input; no random seed.'
         display_refresh_hz = $display
         webview_version = $webview
-        executable_sha256 = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
+        executable_sha256 = (Get-Sha256 $exe)
         git_head = $head
         worktree_dirty = $dirty
         profile = 'Fresh isolated synthetic WebView profile, reused for all launches in this run.'

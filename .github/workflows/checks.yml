@@ -3,7 +3,7 @@ name: Application checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, test/4-ci]
   workflow_dispatch:
 
 permissions:
