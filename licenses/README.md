@@ -21,3 +21,9 @@ Store required upstream texts under this directory and package applicable notice
 - Local use: pixels in `docs/design/reference/`; documentation only, not a bundled runtime dependency. The screenshots are unmodified prototype captures.
 - Copyright: Lucide Contributors 2025; portions derived from Feather, copyright Cole Bemis 2013–2023. ISC and MIT for Feather-derived portions; notices and license texts: [lucide-0.545.0.txt](lucide-0.545.0.txt).
 - Review: redistribution of screenshots retains the required notices here. No icon source or component implementation is included. Select and review a production icon dependency separately.
+
+## Desktop bootstrap dependencies
+
+The exact package-managed versions are in `Cargo.lock` and `package-lock.json`. The desktop application uses Tauri, its Rust dependency tree, `@tauri-apps/api`, React and React DOM. Vite, TypeScript, the Tauri CLI and their dependencies are development tools. Windows requires the separately installed WebView2 runtime. No dependencies are copied or modified in this repository.
+
+The lockfile metadata includes MIT, Apache-2.0, BSD, ISC, Unicode, Zlib and MPL-2.0 terms, among others. In particular, `option-ext` 0.2.0 (MPL-2.0) is in Tauri's Windows normal dependency tree through `dirs`; MPL-2.0 dependencies including `cssparser` are also used in build tooling. `lightningcss` is an MPL-2.0 development dependency. MPL's file-level obligations and upstream notices must be considered when distributing an executable. The current bootstrap is not a distributable release: inventory the actual target's dependencies, provide the applicable license texts and notices, and satisfy any source-availability requirements before shipping. The full automated inventory and release gate remain in [#5](https://github.com/albinwarvelin/lens/issues/5).
