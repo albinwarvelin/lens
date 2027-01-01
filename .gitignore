@@ -1,0 +1,9 @@
+/target/
+node_modules/
+/benchmark-results/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+/prototype/
