@@ -13,6 +13,12 @@ For copied code, modifications, vendored libraries, icons, fonts, fixtures and n
 
 Store required upstream texts under this directory and package applicable notices with releases. Never silently relicense third-party work. Resolve uncertain provenance before incorporating it. Review copyleft and custom terms in context before bundling. Automated inventories help find material and do not replace this review.
 
+## Inventory (review still required)
+
+Run `node scripts/license-inventory.mjs` from the repository root after installing the locked Cargo sources. It emits JSON for every resolved Cargo package across targets and every package-lock entry, and exits nonzero when metadata cannot be obtained or a license expression is absent. `node --test scripts/license-inventory.node-check.mjs` checks the inventory logic. Cargo may need network access to obtain registry metadata and sources.
+
+The usage labels are conservative candidates: Cargo follows normal dependency edges without resolving target conditions or build features, while npm uses the lockfile's development flag. Neither establishes what is in an executable or bundle. A declared expression is not an approval, and this inventory neither collects notices nor blocks release for unreviewed components. Complete the distribution-specific review, notice collection and release gate before distributing a release.
+
 ## Manual entries
 
 ### Lucide icons in design reference screenshots
