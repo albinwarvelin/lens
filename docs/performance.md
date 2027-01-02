@@ -63,4 +63,28 @@ Create `benchmark-results` first, then run `node scripts/study-fixtures.mjs benc
 
 The three timing categories are separate and each has its own definition, actual/proxy label and raw milliseconds. `metric` selects the documented p95 budget, or can be null when no budget applies. Reports use nearest-rank p50/p95/p99 and maximum, and flag budget breaches. A breach exits nonzero unless `advisory` is true; shared CI runs must be advisory. Baselines must match the environment, workload, seed, warm-up, cold/warm status and measurement definitions; commit may differ. Deltas are absolute milliseconds, not a statistical significance claim. Record frame threshold and observation period, memory scope and units, and idle CPU scope and interval in resource definitions. Resource observations are supplied by the operator, not inferred.
 
-The current application has no note editor, search, quiz, TeX preview or study data loader. Those interactions, their actual input-to-paint timing, long frames, memory and idle CPU have not yet been measured by this harness. The separate Windows desktop smoke procedure records a startup accessibility proxy; its verified-response interval includes test interaction and a settling delay. Do not treat either as input-to-paint or network time. Capture those separately when the features and suitable instrumentation exist.
+## Isolated interaction prototype
+
+This temporary build uses the same Tauri/WebView stack but a separate synthetic textarea, not the Lens editor. On an unlocked Windows desktop, build in a separate Cargo target directory so the normal release executable is not overwritten:
+
+```powershell
+$benchmarkTarget = Join-Path (Get-Location) 'target/interaction-cargo'
+$previousCargoTarget = [Environment]::GetEnvironmentVariable('CARGO_TARGET_DIR', 'Process')
+try {
+  [Environment]::SetEnvironmentVariable('CARGO_TARGET_DIR', $benchmarkTarget, 'Process')
+  npm run tauri -- build --no-bundle --config src-tauri/tauri.benchmark.conf.json -- --locked
+  if ($LASTEXITCODE -ne 0) { throw 'Benchmark build failed' }
+} finally {
+  [Environment]::SetEnvironmentVariable('CARGO_TARGET_DIR', $previousCargoTarget, 'Process')
+}
+powershell -NoProfile -File scripts/interaction-benchmark.ps1 `
+  -Executable "$benchmarkTarget/release/lens-desktop.exe"
+```
+
+The runner launches an isolated WebView profile and performs two sequential runs in the same process, each with 10 warm-up and 100 measured edits against the same seed-42 5,000-word note. It saves raw JSON in `benchmark-results/` and prints a command to compare the second with the first. `-Advisory` marks shared or noisy runs as advisory. The result records the executable hash and whether the worktree was dirty; preserve those with the raw samples. The profile remains under `target/` for inspection.
+
+The interaction samples measure a **programmatic textarea edit and synthetic input event to the next requestAnimationFrame callback**. They are scheduling proxies, not physical key-to-paint measurements, and no editor target is applied. Long frames count paired animation-frame intervals above 16.7 ms; at 60 Hz normal scheduling variation can cross that threshold, so this is not a verified dropped-frame count. Memory sums the working sets of the benchmark process and observed descendants, potentially counting shared pages more than once. Idle CPU sums their CPU time over 10 seconds, as a percentage of one logical CPU. Process-tree changes invalidate that sample. No network request occurs in this workload. Startup is recorded separately by the desktop smoke procedure; its accessibility result is also a proxy.
+
+On one Windows 11 / Ryzen 7 5800HS / WebView2 159 / 60 Hz / Balanced run, using the release prototype with a dirty worktree based on `06d8cbd` (executable SHA-256 `d460fb69cd23b008d6ac8a407acc5bda821f83f331947247c9df989c65484cb7`), the first and second runs respectively reported p50 16.2/16.2 ms, p95 16.7/16.6 ms and p99 16.9/16.8 ms (100 samples each). The interval counts above 16.7 ms were 59/45, summed working sets 350.73/391.67 MiB and idle CPU 0.60/0.76%. The second memory observation increased by 40.94 MiB; investigate with repeated independent launches before attributing this to a leak or treating it as a stable baseline. Raw runs remain in the local ignored results directory. These numbers characterize this prototype and measurement method, not future editor performance.
+
+The current application has no note editor, search, quiz, TeX preview or study data loader. Update the workload for real editor candidates in #7 and distinguish the new results from this synthetic proxy. Actual display paint, real keyboard input and network latency remain separately measurable future work.

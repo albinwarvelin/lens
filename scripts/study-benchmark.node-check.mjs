@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { generate } from './study-fixtures.mjs';
 import { report } from './study-report.mjs';
+import { makeNote, runWorkload } from '../benchmarks/interaction/workload.js';
 
 async function digest(dir, prefix = '') {
   const hash = createHash('sha256');
@@ -30,9 +31,26 @@ test('fixture tree is reproducible and has the requested sizes', async () => {
     assert.equal((await readdir(join(a, 'tree', 'folder-00'))).length, 100);
     for (const [file, count] of [['embeds.json', 50], ['questions.json', 500], ['messages.json', 2000]]) assert.equal(JSON.parse(await readFile(join(a, file))).length, count);
     assert.equal((await readFile(join(a, 'notes/large.txt'), 'utf8')).split('\n')[0].split(' ').length, 50000);
+    assert.equal((await readFile(join(a, 'notes/ordinary.txt'), 'utf8')).trimEnd(), makeNote(42, 5000));
     assert.equal((await readFile(join(a, 'pages.pdf'), 'ascii')).match(/\/Type \/Page\b/g).length, 300);
     for (const [name, sections] of [['short', 2], ['long', 100]]) assert.equal((await readFile(join(a, `tex/${name}/main.tex`), 'utf8')).match(/\\section\{/g).length, sections);
   } finally { await rm(temp, { recursive: true, force: true }); }
+});
+
+test('workload keeps warmup out of samples and counts long frame intervals', async () => {
+  const originalFrame = globalThis.requestAnimationFrame;
+  const originalInput = globalThis.InputEvent;
+  let t = performance.now() + 10;
+  globalThis.requestAnimationFrame = (callback) => { t += 20; queueMicrotask(() => callback(t)); };
+  globalThis.InputEvent = class { constructor(type) { this.type = type; } };
+  const note = { setSelectionRange() {}, setRangeText() {}, dispatchEvent() {} };
+  try {
+    const data = await runWorkload(note, { warmup: 2, samples: 3 });
+    assert.equal(data.samplesMs.length, 3);
+    assert.equal(data.longFrames, 3);
+    assert.equal(data.frameIntervalsMs.length, 3);
+    await assert.rejects(runWorkload(note, { warmup: 0, samples: 0 }));
+  } finally { globalThis.requestAnimationFrame = originalFrame; globalThis.InputEvent = originalInput; }
 });
 
 function run(samples) {
@@ -48,6 +66,9 @@ test('slow tail breaches target and comparable baseline deltas are reported', ()
   assert.equal(result.measurements.inputToPaint.deltaMs.p95, 40);
   assert.equal(result.exceedsTarget, true);
   assert.equal(result.measurements.network, null);
+  const proxy = run([10]);
+  proxy.measurements.inputToPaint.metric = null;
+  assert.equal(report(proxy).exceedsTarget, null);
   assert.throws(() => report(current, { ...baseline, seed: 43 }), /Incomparable baseline/);
   assert.throws(() => report(run([NaN])), /Samples/);
   assert.throws(() => report({ ...current, resources: {} }), /longFrames/);

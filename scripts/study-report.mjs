@@ -56,7 +56,8 @@ export function report(run, baseline = null) {
       result.resources[key] = { ...current, delta: current.value - old.value };
     }
   }
-  result.exceedsTarget = Object.values(result.measurements).some((item) => item?.exceedsTarget);
+  const evaluated = Object.values(result.measurements).filter((item) => item?.exceedsTarget != null);
+  result.exceedsTarget = evaluated.length ? evaluated.some((item) => item.exceedsTarget) : null;
   return result;
 }
 
