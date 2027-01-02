@@ -32,3 +32,35 @@ cargo xtask latency typing benchmark-results/demo.txt
 This example has p95 of 12 ms and p99 of 45 ms. Change 96 to 90 to trigger failure. The tool uses nearest-rank percentiles. It exits unsuccessfully for invalid input or p95 above the named target. Small samples are useful for smoke checks only. Inspect the tail even when p95 passes.
 
 Compare repeated runs against the same workload on the same machine. Investigate regressions even below a target. Shared runner measurements are advisory. A synthetic pass establishes only that the checker works.
+
+## Synthetic study workloads
+
+Create `benchmark-results` first, then run `node scripts/study-fixtures.mjs benchmark-results/fixtures-42 42`. The command creates a **new** directory and refuses to overwrite an existing one. The unsigned 32-bit seed controls the fixed synthetic vocabulary. The manifest describes sizes: a 5,000-word ordinary note, a 50,000-word note with 500 equations, 1,000 additional math expressions, 50 embed specifications, a 5,000-file tree, a 300-page PDF, 500 questions, 2,000 messages, and short and long TeX documents. These are neutral benchmark inputs, not an established Lens project format or real student data. Generate into two new directories with the same seed to compare bytes. Remove only the disposable directories when done.
+
+## Structured reports
+
+`node scripts/study-report.mjs benchmark-results/run.json [benchmark-results/baseline.json]` summarizes independently collected measurements. Save its JSON output and the raw input locally. It does **not** instrument Lens. Use null for unavailable observations; do not enter zero for a missing measurement. For example, the following is a synthetic schema example, not a measured result:
+
+```json
+{
+  "schema": 1, "build": "release", "advisory": true,
+  "commit": "example", "os": "example OS", "cpu": "example CPU",
+  "powerMode": "balanced", "webview": "example version", "display": "60 Hz",
+  "fixture": "lens-synthetic-fixtures-v1", "seed": 42,
+  "workload": "ordinary note, 5000 words", "warmup": "10 interactions", "runKind": "warm",
+  "measurements": {
+    "startup": null,
+    "inputToPaint": { "definition": "example scheduling proxy, not display paint", "kind": "proxy", "metric": "typing", "samplesMs": [12, 14, 20] },
+    "network": null
+  },
+  "resources": {
+    "longFrames": { "value": 0, "definition": "count of frames over 16.7 ms during measured interactions" },
+    "memory": { "value": 250, "definition": "MiB total process and WebView children at idle" },
+    "idleCpu": { "value": 1.2, "definition": "percent of one logical CPU over 60 seconds at idle" }
+  }
+}
+```
+
+The three timing categories are separate and each has its own definition, actual/proxy label and raw milliseconds. `metric` selects the documented p95 budget, or can be null when no budget applies. Reports use nearest-rank p50/p95/p99 and maximum, and flag budget breaches. A breach exits nonzero unless `advisory` is true; shared CI runs must be advisory. Baselines must match the environment, workload, seed, warm-up, cold/warm status and measurement definitions; commit may differ. Deltas are absolute milliseconds, not a statistical significance claim. Record frame threshold and observation period, memory scope and units, and idle CPU scope and interval in resource definitions. Resource observations are supplied by the operator, not inferred.
+
+The current application has no note editor, search, quiz, TeX preview or study data loader. Those interactions, their actual input-to-paint timing, long frames, memory and idle CPU have not yet been measured by this harness. The separate Windows desktop smoke procedure records a startup accessibility proxy; its verified-response interval includes test interaction and a settling delay. Do not treat either as input-to-paint or network time. Capture those separately when the features and suitable instrumentation exist.
