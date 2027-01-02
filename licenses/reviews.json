@@ -140,7 +140,7 @@
       "license": "MIT",
       "source": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
       "outcome": "approved",
-      "notes": "MIT license; retain upstream copyright and permission notice.",
+      "notes": "Inspected this installed locked package LICENSE and the production files identified by the Vite source map. The license text is byte-identical across react 19.3.1 and scheduler 0.28.0.",
       "notice": "licenses/react-meta-mit.txt",
       "noticeSha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
     },
@@ -148,8 +148,8 @@
       "key": "npm:react-dom@19.3.1",
       "license": "MIT",
       "source": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
-      "outcome": "approved",
-      "notes": "MIT license; retain upstream copyright and permission notice.",
+      "outcome": "unreviewed",
+      "notes": "Production client source identifies a Modernizr 3.0.0pre custom build. Identify its exact source, copyright and full applicable notice before approval.",
       "notice": "licenses/react-meta-mit.txt",
       "noticeSha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
     },
@@ -158,7 +158,7 @@
       "license": "MIT",
       "source": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
       "outcome": "approved",
-      "notes": "MIT license; retain upstream copyright and permission notice.",
+      "notes": "Inspected this installed locked package LICENSE and the production files identified by the Vite source map. The license text is byte-identical across react 19.3.1 and scheduler 0.28.0.",
       "notice": "licenses/react-meta-mit.txt",
       "noticeSha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
     },
@@ -167,9 +167,9 @@
       "license": "Apache-2.0 OR MIT",
       "source": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz",
       "outcome": "approved",
-      "notes": "MIT option selected; retain upstream copyright and permission notice.",
-      "notice": "licenses/tauri-api-mit.txt",
-      "noticeSha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+      "notes": "Selected MIT for the Tauri API. Inspected the locked package license, JavaScript copyright markers, and bundled external/tslib. The notice includes the separate Microsoft terms from the bundled tslib source.",
+      "notice": "licenses/tauri-api-2.13.0-with-tslib.txt",
+      "noticeSha256": "019d0f53af1bc9963b3d9c01c97519c0c440a0deb829fceb9c69ad5ff666205d"
     },
     {
       "key": "npm:@playwright/test@1.66.1",
@@ -269,6 +269,448 @@
       "notes": "Inspected the locked package LICENSE.md; the complete MIT license material is retained.",
       "notice": "licenses/npm-vitest-5.1.2.txt",
       "noticeSha256": "7f3ddf93a2280ef07bddd352939f5a09d345e1ffe619c518c010021344f22312"
+    },
+    {
+      "key": "cargo:webview2-com-sys@0.39.1",
+      "license": "MIT",
+      "source": "https://github.com/wravery/webview2-rs",
+      "outcome": "unreviewed",
+      "notes": "The NuGet SDK 1.0.3800.47 x64, x86 and arm64 static loader bytes match this crate, and the diagnostic Windows link map contains loader_impl.obj. SDK license and notice are collected; generated metadata input provenance and applicable terms remain to be verified, along with exact release packaging.",
+      "notice": "licenses/webview2-sdk-1.0.3800.47.txt",
+      "noticeSha256": "5f75c674a69dd57c5177b9ccb5dea95877f17e104699ae6b77aeefe1a806e0cc"
+    },
+    {
+      "key": "cargo:serde@1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/serde-rs/serde",
+      "outcome": "approved",
+      "notes": "Selected MIT. Inspected locked archive and source, source license markers and manifest authors; upstream revision 0233d417233589e5429d6235cacdb93d738d543a. The package MIT text has no copyright line; manifest authors are identified in the notice.",
+      "notice": "licenses/serde-family-shared-mit.txt",
+      "noticeSha256": "741f522dab13ce088ae2fb5e5073f2b77d9b0342364807af9aa4cb4bfe23d9f7"
+    },
+    {
+      "key": "cargo:serde_core@1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/serde-rs/serde",
+      "outcome": "approved",
+      "notes": "Selected MIT. Inspected locked archive and source, source license markers and manifest authors; upstream revision 0233d417233589e5429d6235cacdb93d738d543a. The package MIT text has no copyright line; manifest authors are identified in the notice.",
+      "notice": "licenses/serde-family-shared-mit.txt",
+      "noticeSha256": "741f522dab13ce088ae2fb5e5073f2b77d9b0342364807af9aa4cb4bfe23d9f7"
+    },
+    {
+      "key": "cargo:serde_derive@1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/serde-rs/serde",
+      "outcome": "approved",
+      "notes": "Selected MIT. Inspected locked archive and source, source license markers and manifest authors; upstream revision 0233d417233589e5429d6235cacdb93d738d543a. The package MIT text has no copyright line; manifest authors are identified in the notice.",
+      "notice": "licenses/serde-family-shared-mit.txt",
+      "noticeSha256": "741f522dab13ce088ae2fb5e5073f2b77d9b0342364807af9aa4cb4bfe23d9f7"
+    },
+    {
+      "key": "cargo:anyhow@1.0.106",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/dtolnay/anyhow",
+      "outcome": "approved",
+      "notes": "Selected MIT. Inspected locked archive and source, source license markers and manifest authors; upstream revision afa14354e1a6647c554e766c80c212d8c4448006. The package MIT text has no copyright line; manifest authors are identified in the notice.",
+      "notice": "licenses/tolnay-shared-mit.txt",
+      "noticeSha256": "476b60e642ee7b7c436064c0f57d11422b89730b4c9e14f131ed4c9dc0f7ce1d"
+    },
+    {
+      "key": "cargo:thiserror@2.0.30",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/dtolnay/thiserror",
+      "outcome": "approved",
+      "notes": "Selected MIT. Inspected locked archive and source, source license markers and manifest authors; upstream revision 1698c8cd0b4bc6e0fecc97b12470dac3711f72a0. The package MIT text has no copyright line; manifest authors are identified in the notice.",
+      "notice": "licenses/tolnay-shared-mit.txt",
+      "noticeSha256": "476b60e642ee7b7c436064c0f57d11422b89730b4c9e14f131ed4c9dc0f7ce1d"
+    },
+    {
+      "key": "cargo:serde_json@1.0.158",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/serde-rs/json",
+      "outcome": "unreviewed",
+      "notes": "src/lexical identifies its adapted rust-lexical code as copyright Alexander Huszagh and dual MIT/Apache-2.0; identify the upstream revision and complete attribution. The inspected Windows feature graph does not enable float_roundtrip, which gates that module."
+    },
+    {
+      "key": "cargo:tauri-runtime@2.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "source": "https://github.com/tauri-apps/tauri",
+      "outcome": "approved",
+      "notes": "Selected MIT; verified the cached locked archive and extracted files, package license and source copyright markers. Upstream revision e8a798648533627cda58889c09ec970a47e56dc8.",
+      "notice": "licenses/tauri-runtime-mit.txt",
+      "noticeSha256": "0c4c5aac632366b44bd99118f6f8a6ce8ae524acfc47baa008f8ba6b9ff1e070"
+    },
+    {
+      "key": "cargo:tauri-runtime-wry@2.14.0",
+      "license": "Apache-2.0 OR MIT",
+      "source": "https://github.com/tauri-apps/tauri",
+      "outcome": "approved",
+      "notes": "Selected MIT; verified the cached locked archive and extracted files, package license and source copyright markers. Upstream revision e8a798648533627cda58889c09ec970a47e56dc8.",
+      "notice": "licenses/tauri-runtime-mit.txt",
+      "noticeSha256": "0c4c5aac632366b44bd99118f6f8a6ce8ae524acfc47baa008f8ba6b9ff1e070"
+    },
+    {
+      "key": "cargo:tauri@2.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "source": "https://github.com/tauri-apps/tauri",
+      "outcome": "unreviewed",
+      "notes": "src/resources/mod.rs identifies material copyright 2018-2023 the Deno authors; find its exact origin and retain the applicable notice."
+    },
+    {
+      "key": "cargo:tauri-utils@2.11.1",
+      "license": "Apache-2.0 OR MIT",
+      "source": "https://github.com/tauri-apps/tauri",
+      "outcome": "unreviewed",
+      "notes": "src/io.rs identifies an adaptation from Rust std documentation; establish exact provenance and license/attribution for the adaptation."
+    },
+    {
+      "key": "cargo:wry@0.58.3",
+      "license": "Apache-2.0 OR MIT",
+      "source": "https://github.com/tauri-apps/wry",
+      "outcome": "unreviewed",
+      "notes": "The locked crate VCS metadata marks upstream revision 53a5ad8d4a242408475c5f548688f9ed600c42ab dirty; identify and review the differences and any additional bundled material."
+    },
+    {
+      "key": "cargo:alloc-no-stdlib@3.0.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "outcome": "approved",
+      "notes": "Automated policy: selected BSD-3-Clause; matched standard terms and attribution, scanned package contents and verified locked archive c2fb6cfd47bf496ff64095c20eaba0c201404ee38714d4142fcfa1dc334fcc7a. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae.txt",
+      "noticeSha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+    },
+    {
+      "key": "cargo:darling_macro@0.24.1",
+      "license": "MIT",
+      "source": "https://github.com/TedDriggs/darling",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/8ea93490d74a5a1b1af3ff71d786271b3f1e5f0bea79ac16e02ec533cef040d6.txt",
+      "noticeSha256": "8ea93490d74a5a1b1af3ff71d786271b3f1e5f0bea79ac16e02ec533cef040d6"
+    },
+    {
+      "key": "cargo:field-offset@0.3.8",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/Diggsey/rust-field-offset",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive ad8997c5852f91b33ca373ba3682ce7bb3f17e42f92b801a138cd9ecec0b596c. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/9dd44491b4cf95dcfa2963943b3ae91bff9a78d13049a9e0b53e0d0b0a9c8f4e.txt",
+      "noticeSha256": "9dd44491b4cf95dcfa2963943b3ae91bff9a78d13049a9e0b53e0d0b0a9c8f4e"
+    },
+    {
+      "key": "cargo:heck@0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/withoutboats/heck",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0.txt",
+      "noticeSha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+    },
+    {
+      "key": "cargo:javascriptcore-rs-sys@2.1.0",
+      "license": "MIT",
+      "source": "https://github.com/tauri-apps/javascriptcore-rs",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive a6d0ad3598dd4db3a85224e1447764b62f3762c9298892474a2cf3ccd1cd11ff. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/7ade43ec5e1a5e43000aa871d290dff4c0e9e2e16b7f6bea2ecf091e3d056d31.txt",
+      "noticeSha256": "7ade43ec5e1a5e43000aa871d290dff4c0e9e2e16b7f6bea2ecf091e3d056d31"
+    },
+    {
+      "key": "cargo:libloading@0.9.1",
+      "license": "ISC",
+      "source": "https://github.com/nagisa/rust_libloading/",
+      "outcome": "approved",
+      "notes": "Automated policy: selected ISC; matched standard terms and attribution, scanned package contents and verified locked archive a1832accd5a4ca2795ace4d05d15c4039be15b62d3b950eff99746a990e3cc10. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/b29f8b01452350c20dd1af16ef83b598fea3053578ccc1c7a0ef40e57be2620f.txt",
+      "noticeSha256": "b29f8b01452350c20dd1af16ef83b598fea3053578ccc1c7a0ef40e57be2620f"
+    },
+    {
+      "key": "cargo:libredox@0.1.25",
+      "license": "MIT",
+      "source": "https://gitlab.redox-os.org/redox-os/libredox.git",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 61ff90caf6077a803a240f62fdbe88645a890bbca49ef8174c3cb0404362171d. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/8d073a6a80d1ef2d2fc2bc6c809aa221161bf1906c76d4aeef55fd2b999d9413.txt",
+      "noticeSha256": "8d073a6a80d1ef2d2fc2bc6c809aa221161bf1906c76d4aeef55fd2b999d9413"
+    },
+    {
+      "key": "cargo:new_debug_unreachable@1.0.6",
+      "license": "MIT",
+      "source": "https://github.com/mbrubeck/rust-debug-unreachable",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/f7715d38a3fa1b4ac97c5729740752505a39cb92ee83ab5b102aeb5eaa7cdea4.txt",
+      "noticeSha256": "f7715d38a3fa1b4ac97c5729740752505a39cb92ee83ab5b102aeb5eaa7cdea4"
+    },
+    {
+      "key": "cargo:num-conv@0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/jhpratt/num-conv",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/e2e245f2b566d0bfafb0f6a04c16b82d710c4e6e7d799e39bb4ef6e541b85b98.txt",
+      "noticeSha256": "e2e245f2b566d0bfafb0f6a04c16b82d710c4e6e7d799e39bb4ef6e541b85b98"
+    },
+    {
+      "key": "cargo:precomputed-hash@0.1.1",
+      "license": "MIT",
+      "source": "https://github.com/emilio/precomputed-hash",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 925383efa346730478fb4838dbe9137d2a47675ad789c546d150a6e1dd4ab31c. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/7ca6700600dfa9c9497bf5556365067daa802c871ea78239f129309c7a2048f7.txt",
+      "noticeSha256": "7ca6700600dfa9c9497bf5556365067daa802c871ea78239f129309c7a2048f7"
+    },
+    {
+      "key": "cargo:scopeguard@1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/bluss/scopeguard",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/fb77f0a9c53e473abe5103c8632ef9f0f2874d4fb3f17cb2d8c661aab9cee9d7.txt",
+      "noticeSha256": "fb77f0a9c53e473abe5103c8632ef9f0f2874d4fb3f17cb2d8c661aab9cee9d7"
+    },
+    {
+      "key": "cargo:serialize-to-javascript-impl@0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/chippers/serialize-to-javascript",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 772ee033c0916d670af7860b6e1ef7d658a4629a6d0b4c8c3e67f09b3765b75d. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/e53a7165e8bc3ced5e5628404b3d2d28ecc14ad720f1c09ba28385d5151ecf93.txt",
+      "noticeSha256": "e53a7165e8bc3ced5e5628404b3d2d28ecc14ad720f1c09ba28385d5151ecf93"
+    },
+    {
+      "key": "cargo:simd-adler32@0.3.10",
+      "license": "MIT",
+      "source": "https://github.com/mcountryman/simd-adler32",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/42a35170233e83e18856792e748de4c1ce4a63b2afce9a370c89ef3fe23f9f2d.txt",
+      "noticeSha256": "42a35170233e83e18856792e748de4c1ce4a63b2afce9a370c89ef3fe23f9f2d"
+    },
+    {
+      "key": "cargo:soup3-sys@0.9.0",
+      "license": "MIT",
+      "source": "https://gitlab.gnome.org/World/Rust/soup3-rs",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 79d5d25225bb06f83b78ff8cc35973b56d45fcdd21af6ed6d2bbd67f5a6f9bea. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/7ade43ec5e1a5e43000aa871d290dff4c0e9e2e16b7f6bea2ecf091e3d056d31.txt",
+      "noticeSha256": "7ade43ec5e1a5e43000aa871d290dff4c0e9e2e16b7f6bea2ecf091e3d056d31"
+    },
+    {
+      "key": "cargo:synstructure@0.14.0",
+      "license": "MIT",
+      "source": "https://github.com/mystor/synstructure",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/219920e865eee70b7dcfc948a86b099e7f4fe2de01bcca2ca9a20c0a033f2b59.txt",
+      "noticeSha256": "219920e865eee70b7dcfc948a86b099e7f4fe2de01bcca2ca9a20c0a033f2b59"
+    },
+    {
+      "key": "cargo:time-core@0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/time-rs/time",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc.txt",
+      "noticeSha256": "2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc"
+    },
+    {
+      "key": "cargo:time-macros@0.2.32",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/time-rs/time",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc.txt",
+      "noticeSha256": "2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc"
+    },
+    {
+      "key": "cargo:try-lock@0.2.5",
+      "license": "MIT",
+      "source": "https://github.com/seanmonstar/try-lock",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/c816a0749cdc6bf062a5111c159723de51b2bfac66a1dac2655abd9e6b1583eb.txt",
+      "noticeSha256": "c816a0749cdc6bf062a5111c159723de51b2bfac66a1dac2655abd9e6b1583eb"
+    },
+    {
+      "key": "cargo:want@0.3.2",
+      "license": "MIT",
+      "source": "https://github.com/seanmonstar/want",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/a65f5d0a945d267751344c95665945b90c030ea107faf5c85d518929886187da.txt",
+      "noticeSha256": "a65f5d0a945d267751344c95665945b90c030ea107faf5c85d518929886187da"
+    },
+    {
+      "key": "cargo:wasm-bindgen-futures@0.4.82",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/futures",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive ea6b7d02f901da6ac4d265b1bbac82ff476baa0d71c44dc2d11b932ba7b40729. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397.txt",
+      "noticeSha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "key": "cargo:wasm-bindgen-macro@0.2.132",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 442b7d8178db108ec5dda5f8e685c98e3b424dd1117af8e63273b572d6e8234c. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397.txt",
+      "noticeSha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "key": "cargo:wasm-bindgen-shared@0.2.132",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive c9813275f14911f6a1794500ec1287dae4bfc2943f50e85aa6b1e9db1af7ed60. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397.txt",
+      "noticeSha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "key": "cargo:web-sys@0.3.109",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 7d71417e47eca67f937e5f3998ffa2986ee334c34c799d05c0fbdfaa47f866ff. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397.txt",
+      "noticeSha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "key": "npm:@oxc-project/types@0.164.0",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@oxc-project/types/-/types-0.164.0.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive b569ed89db8a90d909538ab3c866863077691250f64ea965092dee25f9c6bdad. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3.txt",
+      "noticeSha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+    },
+    {
+      "key": "npm:@rolldown/pluginutils@1.1.2",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 1705b7ef154c758e2251e74f38f38cc6f7537291014c12b059fdc7c3fc9b37f5. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161.txt",
+      "noticeSha256": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161"
+    },
+    {
+      "key": "npm:picocolors@1.1.1",
+      "license": "ISC",
+      "source": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected ISC; matched standard terms and attribution, scanned package contents and verified locked archive d3aedb2807967b7eb37fd11b03b7e3701e725af79c650d0812ff7213f8f882d9. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750.txt",
+      "noticeSha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+    },
+    {
+      "key": "npm:tinyglobby@0.2.17",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive afb4afae9175f8b873ac13e1d21cea0997a0bcb40c3598613a834490058cb562. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f.txt",
+      "noticeSha256": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f"
+    },
+    {
+      "key": "npm:@asamuzakjp/generational-cache@1.0.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@asamuzakjp/generational-cache/-/generational-cache-1.0.1.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 8d2a1e9b270366ae37f008742806b8c8885d6c17b3314007ff4d8d5c96de20cb. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/b4206276487160066d7006579da64b1e104f0db639897d5b91babdd0df8165e1.txt",
+      "noticeSha256": "b4206276487160066d7006579da64b1e104f0db639897d5b91babdd0df8165e1"
+    },
+    {
+      "key": "npm:@vitest/spy@5.1.2",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@vitest/spy/-/spy-5.1.2.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 154797224957b95bd55abc98b62db4b21342292e22600a5b758d4514f0cb0ea9. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551.txt",
+      "noticeSha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
+    },
+    {
+      "key": "npm:assertion-error@2.0.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/assertion-error/-/assertion-error-2.0.1.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 73f4a5b3c9b38e4f3123188d4d85a7933ee5fe2f77f8ff04e8867b0938c20f56. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/2130216d5ab4c02134f8247f32999feda0abe1eaf028218baeac445c19ce4cea.txt",
+      "noticeSha256": "2130216d5ab4c02134f8247f32999feda0abe1eaf028218baeac445c19ce4cea"
+    },
+    {
+      "key": "npm:chai@6.3.0",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/chai/-/chai-6.3.0.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive ef5457b2ab9e011093f47f104fecc94e5b36ce729fdba6fbc8b0ce316c2e8f60. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/b181da80336ff9dd1043fc8be1a764d7382363433319aa872e4d2cb5ce2a3066.txt",
+      "noticeSha256": "b181da80336ff9dd1043fc8be1a764d7382363433319aa872e4d2cb5ce2a3066"
+    },
+    {
+      "key": "npm:estree-walker@3.0.3",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/estree-walker/-/estree-walker-3.0.3.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive bbbdfdc16cd9ef099e474f55a4aa344103c01853727136a76ee165fa9d1c72b3. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/8a6dcbabe7179f9c8489c08a7d874d0f1e093ae7449e03756ccf87cb9d0e296e.txt",
+      "noticeSha256": "8a6dcbabe7179f9c8489c08a7d874d0f1e093ae7449e03756ccf87cb9d0e296e"
+    },
+    {
+      "key": "npm:magic-string@1.5.4",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/magic-string/-/magic-string-1.5.4.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive c3a34df1fb495439034a2bd77862730452d7c175806bc37c56bcb6742b11059a. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484.txt",
+      "noticeSha256": "1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484"
+    },
+    {
+      "key": "npm:parse5@8.1.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive d5de6c6b89fb1bd6574cb236d19a19f6635a6630e41f127a88b72c177f6ca321. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d.txt",
+      "noticeSha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d"
+    },
+    {
+      "key": "npm:symbol-tree@3.2.4",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/symbol-tree/-/symbol-tree-3.2.4.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 8a69700a00d00bdbbadf116f94398cc37f38ecdda559dc6220e17eb977b94abc. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/9ea1eccdabe469767a9edb9249a840b2461cf91b2434bf8a3e2fc1f414311cb1.txt",
+      "noticeSha256": "9ea1eccdabe469767a9edb9249a840b2461cf91b2434bf8a3e2fc1f414311cb1"
+    },
+    {
+      "key": "npm:tr46@6.0.0",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/tr46/-/tr46-6.0.0.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 8737146639e92140a7bf77090b8a09539ec7610b60fcf9a412567cb7280e2881. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/499d6d466d064e0460427967a344e2a32fcb86ea8c6cd1a285ec4f1fa03fba67.txt",
+      "noticeSha256": "499d6d466d064e0460427967a344e2a32fcb86ea8c6cd1a285ec4f1fa03fba67"
+    },
+    {
+      "key": "npm:webidl-conversions@8.0.1",
+      "license": "BSD-2-Clause",
+      "source": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-8.0.1.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected BSD-2-Clause; matched standard terms and attribution, scanned package contents and verified locked archive 016809c2063e0f2066d11deec4fa7d563455b454fab66c3563ab5b52cccbb9e9. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/a889cc4dbee2ae172c179856b25d75b0b7a5a136e1b97109b9b590b2ff1a879c.txt",
+      "noticeSha256": "a889cc4dbee2ae172c179856b25d75b0b7a5a136e1b97109b9b590b2ff1a879c"
+    },
+    {
+      "key": "npm:why-is-node-running@3.2.1",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-3.2.1.tgz",
+      "outcome": "approved",
+      "notes": "Automated policy: selected MIT; matched standard terms and attribution, scanned package contents and verified locked archive 825a38a4cfa575b28b587c7669d4ad184c3582b58eabf5374804f5dbc354fdd2. Heuristic source scan; review additional obligations when distributing.",
+      "notice": "licenses/automated/6a134e51aa31496c15a741592fc5d782b2dbf8d8b6b8524e15c8520ae0cd6374.txt",
+      "noticeSha256": "6a134e51aa31496c15a741592fc5d782b2dbf8d8b6b8524e15c8520ae0cd6374"
     }
   ],
   "assets": [
@@ -308,7 +750,9 @@
           "sha256": "96dfd58bb58e3de18848ae0afa8e8eb3961c13bca3b5bbed0e46987e373f1f7b"
         }
       ],
-      "noticeSha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+      "noticeSha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e",
+      "usage": "Documentation screenshots only; not a runtime asset",
+      "buildFeatures": "Prototype capture; no Lens build feature"
     },
     {
       "name": "Application icons",
@@ -342,7 +786,9 @@
         }
       ],
       "notice": "LICENSE",
-      "noticeSha256": "f68ca5f07851cb0faf5f1f9eaf05655dbe3405cbea59ded8b683a45e7a8fc4f8"
+      "noticeSha256": "f68ca5f07851cb0faf5f1f9eaf05655dbe3405cbea59ded8b683a45e7a8fc4f8",
+      "usage": "Lens application icons; may be included in native builds and future bundles",
+      "buildFeatures": "Tauri default icon configuration; installer bundling is currently disabled"
     }
   ],
   "lockfiles": {

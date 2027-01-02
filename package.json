@@ -9,11 +9,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "licenses:audit": "node scripts/license-audit.mjs",
+    "licenses:candidates": "node scripts/license-candidates.mjs",
+    "licenses:approve": "node scripts/license-approve.mjs",
+    "licenses:verify": "npm run test:licenses && node scripts/license-audit.mjs --build",
     "release:check": "node scripts/license-release.mjs",
     "tauri": "tauri",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude tests/browser/**",
-    "test:licenses": "node --test scripts/license-inventory.node-check.mjs scripts/license-release.node-check.mjs",
+    "test:licenses": "node --test scripts/license-*.node-check.mjs",
     "test:browser": "playwright test",
     "preview": "vite preview"
   },
