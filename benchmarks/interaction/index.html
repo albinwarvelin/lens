@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lens measurement prototype</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+  <main>
+    <h1>Measurement prototype</h1>
+    <p>Isolated synthetic text workload. This is not the Lens editor.</p>
+    <label for="note">Synthetic note (5,000 words)</label>
+    <textarea id="note" spellcheck="false"></textarea>
+    <button id="run" type="button">Run benchmark</button>
+    <label for="result">Benchmark result</label>
+    <textarea id="result" readonly aria-live="polite">Ready</textarea>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

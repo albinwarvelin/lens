@@ -1,0 +1,9 @@
+{
+  "productName": "Lens measurement prototype",
+  "identifier": "dev.lens.measurement-prototype",
+  "build": {
+    "beforeBuildCommand": "npx vite build benchmarks/interaction --outDir ../../target/benchmark-dist --emptyOutDir",
+    "frontendDist": "../target/benchmark-dist"
+  },
+  "app": { "windows": [{ "title": "Lens measurement prototype", "width": 1000, "height": 700, "minWidth": 360, "minHeight": 300 }] }
+}
