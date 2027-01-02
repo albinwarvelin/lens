@@ -1,5 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[cfg(feature = "measurement-prototype")]
+mod measurement;
+
 #[derive(serde::Serialize)]
 struct Reply {
     message: String,
@@ -20,8 +23,18 @@ fn greet(name: String) -> Result<Reply, String> {
 }
 
 fn main() {
-    tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![greet])
+    let builder = tauri::Builder::default();
+    #[cfg(feature = "measurement-prototype")]
+    let builder = builder
+        .manage(measurement::Store::default())
+        .invoke_handler(tauri::generate_handler![
+            greet,
+            measurement::save,
+            measurement::reopen
+        ]);
+    #[cfg(not(feature = "measurement-prototype"))]
+    let builder = builder.invoke_handler(tauri::generate_handler![greet]);
+    builder
         .run(tauri::generate_context!())
         .expect("Failed to run Lens");
 }

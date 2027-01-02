@@ -20,6 +20,7 @@ export function report(run, baseline = null) {
   if (!Number.isInteger(run.seed) || run.seed < 0 || run.seed > 0xffffffff) throw new Error('Invalid seed');
   if (!run.measurements || typeof run.measurements !== 'object') throw new Error('Missing measurements');
   const result = { schema: 1, environment: Object.fromEntries(['commit', 'os', 'cpu', 'powerMode', 'webview', 'display', 'fixture', 'seed', 'workload', 'warmup', 'runKind', 'build', 'advisory'].map((k) => [k, run[k]])), measurements: {}, resources: {} };
+  if (run.candidate != null) result.environment.candidate = run.candidate;
   for (const category of categories) {
     const item = run.measurements[category];
     if (item === null) { result.measurements[category] = null; continue; }
@@ -43,6 +44,7 @@ export function report(run, baseline = null) {
     const differences = keys.filter((k) => run[k] !== baseline[k]);
     if (differences.length) throw new Error(`Incomparable baseline: ${differences.join(', ')}`);
     result.baselineCommit = baseline.commit;
+    if (baseline.candidate != null) result.baselineCandidate = baseline.candidate;
     for (const category of categories) {
       const current = result.measurements[category], old = previous.measurements[category];
       if (!current || !old) continue;

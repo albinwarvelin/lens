@@ -10,6 +10,50 @@
     <button id="run" type="button">Run benchmark</button>
     <label for="result">Benchmark result</label>
     <textarea id="result" readonly aria-live="polite">Ready</textarea>
+    <section aria-labelledby="candidate-title">
+      <h2 id="candidate-title">Rich editor comparison</h2>
+      <fieldset><legend>Equation node view</legend>
+        <label><input type="radio" name="candidate" value="dom" checked> Lightweight DOM</label>
+        <label><input type="radio" name="candidate" value="react"> React</label>
+      </fieldset>
+      <fieldset><legend>Workload</legend>
+        <label><input type="radio" name="size" value="ordinary" checked> 5,000 words, 100 equations</label>
+        <label><input type="radio" name="size" value="large"> 50,000 words, 500 equations</label>
+      </fieldset>
+      <button id="load-editor" type="button">Load rich note</button>
+      <button id="run-editor" type="button" disabled>Run editor benchmark</button>
+      <button id="run-keyboard" type="button" disabled>Start keyboard benchmark</button>
+      <button id="run-hybrid" type="button" disabled>Run math input benchmark</button>
+      <label><input id="save-during-run" type="checkbox"> Save a synthetic snapshot during the benchmark</label>
+      <button id="save-editor" type="button" disabled>Save and verify snapshot</button>
+      <button id="record-editor" type="button" disabled>Start manual interaction recording</button>
+      <p>Use synthetic content only. Snapshot tests write disposable JSON files to the system temporary directory; they are not Lens project files.</p>
+      <p>Click an equation to edit its raw source.</p>
+      <p>Manual recording measures trusted beforeinput and selectionchange events to the second animation-frame callback. It is not physical key-to-display latency.</p>
+      <div id="candidate-editor" aria-label="Rich note"></div>
+      <label for="equation-source">Selected equation source</label>
+      <textarea id="equation-source" rows="3" disabled></textarea>
+      <button id="apply-equation" type="button" disabled>Apply equation</button>
+      <button id="open-visual" type="button" disabled>Open visual field for selected equation</button>
+      <button id="close-visual" type="button" disabled>Close visual field</button>
+      <p>Visual edits update the raw source above for inspection; only Apply changes the note. Conversion may change the source.</p>
+      <div id="visual-field"></div>
+      <label for="editor-result">Editor benchmark result</label>
+      <textarea id="editor-result" readonly>Ready</textarea>
+      <label for="keyboard-result">Keyboard benchmark result</label>
+      <textarea id="keyboard-result" readonly>Ready</textarea>
+      <label for="hybrid-result">Math input benchmark result</label>
+      <textarea id="hybrid-result" readonly>Ready</textarea>
+    </section>
+    <section aria-labelledby="experiment-title">
+      <h2 id="experiment-title">Math input experiment</h2>
+      <p>Separate Tiptap editors for a note and raw math source. In the math editor, type / and press Tab to insert a fraction; keep typing to dismiss the suggestion. This is an interaction experiment, not a finished equation view.</p>
+      <p id="note-label">Note</p>
+      <div id="rich-note" aria-labelledby="note-label"></div>
+      <p id="math-label">Raw LaTeX</p>
+      <div id="math-source" aria-labelledby="math-label"></div>
+      <p id="suggestion" role="status" aria-live="polite"></p>
+    </section>
   </main>
   <script type="module" src="./main.js"></script>
 </body>
