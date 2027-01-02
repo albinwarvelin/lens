@@ -6,3 +6,9 @@ textarea { display: block; box-sizing: border-box; width: 100%; padding: 8px; fo
 #note { height: 280px; }
 #result { height: 100px; }
 button { margin-top: 12px; padding: 6px 12px; }
+section { margin: 32px 0; }
+#rich-note, #math-source { border: 1px solid #999; background: white; padding: 4px 10px; }
+.tiptap { min-height: 48px; outline-offset: 2px; }
+#suggestion { min-height: 1.5em; }
+#candidate-editor { max-height: 400px; overflow: auto; border: 1px solid #999; background: white; padding: 8px; margin-top: 12px; }
+.equation-view { display: inline-block; cursor: pointer; background: #eef2fa; padding: 0 3px; }

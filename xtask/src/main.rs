@@ -70,7 +70,11 @@ fn frontend_checks() -> Result<(), String> {
     npm(&["run", "test"])?;
     command(
         "node",
-        &["--test", "scripts/study-benchmark.node-check.mjs"],
+        &[
+            "--test",
+            "scripts/study-benchmark.node-check.mjs",
+            "scripts/summarize-interaction-recording.node-check.mjs",
+        ],
     )
 }
 

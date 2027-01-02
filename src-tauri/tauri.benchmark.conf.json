@@ -3,7 +3,11 @@
   "identifier": "dev.lens.measurement-prototype",
   "build": {
     "beforeBuildCommand": "npx vite build benchmarks/interaction --outDir ../../target/benchmark-dist --emptyOutDir",
-    "frontendDist": "../target/benchmark-dist"
+    "frontendDist": "../target/benchmark-dist",
+    "features": ["measurement-prototype"]
   },
-  "app": { "windows": [{ "title": "Lens measurement prototype", "width": 1000, "height": 700, "minWidth": 360, "minHeight": 300 }] }
+  "app": {
+    "windows": [{ "title": "Lens measurement prototype", "width": 1000, "height": 700, "minWidth": 360, "minHeight": 300 }],
+    "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; script-src 'self'" }
+  }
 }
